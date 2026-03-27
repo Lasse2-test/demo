@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feriereise - Finn din reise</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>🚆 Feriereiseforslag</h1>
+        <p class="hero-sub">Finn din neste reise med tog og buss i Norge</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="search-section">
+        <div class="search-card">
+          <h2>Hvor vil du reise?</h2>
+          <form id="searchForm" autocomplete="off">
+            <div class="form-row">
+              <div class="field-group">
+                <label for="fromInput">Fra</label>
+                <div class="autocomplete-wrap">
+                  <input
+                    type="text"
+                    id="fromInput"
+                    placeholder="F.eks. Oslo S"
+                    required
+                  />
+                  <ul class="suggestions" id="fromSuggestions"></ul>
+                  <input type="hidden" id="fromId" />
+                </div>
+              </div>
+
+              <button type="button" class="swap-btn" id="swapBtn" title="Bytt fra/til">⇄</button>
+
+              <div class="field-group">
+                <label for="toInput">Til</label>
+                <div class="autocomplete-wrap">
+                  <input
+                    type="text"
+                    id="toInput"
+                    placeholder="F.eks. Bergen stasjon"
+                    required
+                  />
+                  <ul class="suggestions" id="toSuggestions"></ul>
+                  <input type="hidden" id="toId" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="dateInput">Dato</label>
+                <input type="date" id="dateInput" required />
+              </div>
+              <div class="field-group">
+                <label for="timeInput">Tid (avreise)</label>
+                <input type="time" id="timeInput" required />
+              </div>
+              <div class="field-group">
+                <label for="numTrips">Antall forslag</label>
+                <select id="numTrips">
+                  <option value="3">3</option>
+                  <option value="5" selected>5</option>
+                  <option value="8">8</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="search-btn" id="searchBtn">
+              <span class="btn-icon">🔍</span> Finn reiser
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="results-section" id="resultsSection" hidden>
+        <div id="resultsHeader" class="results-header"></div>
+        <div id="resultsList" class="results-list"></div>
+      </section>
+
+      <section class="info-section">
+        <div class="info-cards">
+          <div class="info-card">
+            <span class="info-icon">🚂</span>
+            <h3>VY Tog</h3>
+            <p>Direkte tilgang til VY sine togruter over hele Norge</p>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">🚌</span>
+            <h3>Ruter Buss</h3>
+            <p>Alle Ruter-busser i Oslo og Akershus inkludert</p>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">🗺️</span>
+            <h3>Hele landet</h3>
+            <p>Kombinerte reiseruter med tog, buss, metro og trikk</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Data levert av <a href="https://entur.no" target="_blank">Entur</a> — inkluderer VY-tog og Ruter-busser i Oslo/Akershus</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
